@@ -1,0 +1,17 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Gt
+        run: echo "Hello, World!"
+
+      - name: info
+        run: |
+          python3 --version
+          pwd
+          ls -la
