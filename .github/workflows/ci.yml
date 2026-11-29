@@ -7,11 +7,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Gt
-        run: echo "Hello, World!"
+      - name: Pobierz kod
+        uses: actions/checkout@v4
 
-      - name: info
-        run: |
-          python3 --version
-          pwd
-          ls -la
+      - name: Zainstaluj Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zainstaluj zależności
+        run: pip install -r requirements.txt
+
+      - name: Sprawdź projekt Django
+        run: python manage.py check
+        env:
+          SECRET_KEY: ci-test-key
+          
